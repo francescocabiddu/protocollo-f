@@ -1,0 +1,4 @@
+<svg viewBox="0 0 160 194" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#916334"/><stop offset=".37" stop-color="#ffe2a1"/><stop offset=".65" stop-color="#c59a51"/><stop offset="1" stop-color="#82512c"/></linearGradient></defs>
+<path d="M32 6H128V62L80 96L32 62Z" fill="#435b4c" stroke="#90a690"/><path d="M47 6V72M113 6V72" stroke="#d1ad61" stroke-width="9"/><path d="M80 6V78" stroke="#9e3732" stroke-width="15"/>
+<circle cx="80" cy="122" r="67" fill="url(#gold)" stroke="#d9b670" stroke-width="2"/><circle cx="80" cy="122" r="60" fill="#302c21" stroke="#956b36" stroke-width="2"/><circle cx="80" cy="122" r="55" fill="none" stroke="#f0ce84" stroke-width="3" stroke-dasharray="2 6"/>
+<path d="M80 76L93 105L128 109L102 132L109 163L80 147L51 163L58 132L32 109L67 105Z" fill="url(#gold)"/><path fill="#342819" d="M70 110H94L90 117H79V121H89L85 128H79V139L70 133Z"/></svg>

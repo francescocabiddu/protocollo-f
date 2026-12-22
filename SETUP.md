@@ -1,0 +1,20 @@
+# Configurazione iniziale di Francesco
+
+Non trasmettere segreti in chat, nei file del progetto pubblico o nei log. Servono account personali di cui controlli il recupero. Attiva MFA. Se viene chiesta fatturazione, interrompi la procedura.
+
+1. In [GitHub](https://github.com/new) crea il repository pubblico protocollo-f. Prima di pubblicare controlla i file tracciati. Non caricare il PRD, allegati, esportazioni o PDF. In Settings → Pages scegli GitHub Actions. Usa un account con altri siti Pages soltanto se ti fidi di tutti i contenuti che condividono la stessa origine. Preferisci un account dedicato. L'origine è https://NOME.github.io e il percorso è /protocollo-f/.
+2. Nella [console Firebase](https://console.firebase.google.com/) crea un progetto Spark, senza Analytics o fatturazione. Crea un database Firestore Native (default) in UE. Applica subito le regole del progetto. Registra un'app Web. Abilita solo Google in Authentication e aggiungi NOME.github.io ai domini autorizzati. Il custom token degli operatori non richiede password. Autorizza solo i domini necessari.
+3. Crea un service account dedicato con privilegi di lettura e scrittura dati Firestore, per esempio roles/datastore.user, senza privilegi Owner o Editor. La firma JWT usa una chiave privata PKCS8 del service account. Se IAM ne impedisce la creazione, fermati e coinvolgi l'amministratore. Non aggirare le restrizioni. Non usare chiavi Google nel client salvo la configurazione pubblica dell'app Firebase.
+4. Su [Cloudflare](https://dash.cloudflare.com/) seleziona Workers Free, registra il sottodominio workers.dev e crea un widget Turnstile Managed per NOME.github.io. Non attivare piani a consumo. L'URL del Worker deve essere HTTPS, senza barra finale.
+5. Con Telegram apri @BotFather, usa /newbot, conserva il token e avvia la chat privata con /start. Disabilita i gruppi. Prima del webhook, identifica chat.id e from.id della tua chat privata con getUpdates da un client locale protetto. Non incollare il token in un URL nel browser. Configura suono e notifiche della chat, controlla il comportamento con schermo bloccato e Non disturbare.
+6. Crea due segreti indipendenti PIN_PEPPER e AUTH_RATE_LIMIT_KEY, e un terzo TELEGRAM_WEBHOOK_SECRET. Usa un generatore crittografico del gestore password, almeno 32 byte casuali ciascuno, codificati esadecimali. Custodisci copie protette. Perdere il pepper richiede la riemissione dei PIN.
+
+## Valori per destinazione
+
+In GitHub → Settings → Secrets and variables → Actions → Variables registra le sei chiavi di [apps/web/.env.example](apps/web/.env.example). VITE_API_BASE_URL indica il Worker senza /api. Le quattro VITE_FIREBASE_* provengono dalla configurazione Web. VITE_TURNSTILE_SITE_KEY è pubblica. Nessun altro valore va nella build.
+
+Il Worker usa i nomi di [.dev.vars.example](.dev.vars.example). ALLOWED_ORIGINS contiene una sola origine HTTPS, senza percorso né barra finale. APP_BASE_URL è l'indirizzo Pages completo con /protocollo-f/ e barra finale. FIREBASE_PROJECT_ID e FIREBASE_API_KEY corrispondono all'app Web. La chiave Web serve anche per accounts:lookup. Verifica le restrizioni appropriate per l'uso server. FIREBASE_CLIENT_EMAIL e FIREBASE_PRIVATE_KEY provengono dal service account. La chiave PEM accetta ritorni a capo reali o codificati con backslash e n. I quattro valori Telegram sono token, chat, utente e segreto webhook. TURNSTILE_SECRET_KEY resta sul Worker.
+
+Con il Worker inizialmente bloccato, apri la PWA configurata ed effettua il primo accesso Google. L'API può rispondere 503 in questa fase. Nella console Firebase Authentication verifica personalmente l'account Google con 2FA e copia il suo UID in ADMIN_FIREBASE_UID. Nessuna promozione automatica del primo account. Verifica poi l'accesso con una nuova sessione.
+
+Carica i valori con Cloudflare → Worker → Settings → Variables and Secrets, usando Secret per i dati riservati. In alternativa usa `npx wrangler secret put NOME` con inserimento interattivo per ciascun valore. Non inserire valori negli argomenti da riga di comando. Non salvare i segreti in wrangler.toml.

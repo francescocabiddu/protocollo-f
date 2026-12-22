@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="#d7ddc9">
+<defs><path id="ring" d="M 12 61 A48 48 0 1 1 108 61"/></defs>
+<circle cx="60" cy="60" r="58" stroke-width="2"/><circle cx="60" cy="60" r="40"/>
+<text font-family="sans-serif" font-weight="bold" font-size="12" letter-spacing="3" fill="#d7ddc9" stroke="none"><textPath href="#ring" startOffset="50%" text-anchor="middle">PROTOCOLLO F</textPath></text>
+<path d="M34 40L60 32L86 40V60Q85 79 60 91Q35 79 34 60Z" stroke-width="3"/><path d="M49 46H75L71 53H58V58H70L66 65H58V78L49 73Z" fill="#d7ddc9"/>
+<text x="60" y="111" text-anchor="middle" fill="#d7ddc9" stroke="none" font-family="sans-serif" font-size="12" letter-spacing="3">FERS</text><path d="M11 63v10m-5-5h10M109 63v10m-5-5h10M21 86l9 9m69-9-9 9" stroke-width="3"/></svg>

@@ -1,0 +1,61 @@
+{
+  "name": "protocollo-f",
+  "version": "1.0.0",
+  "description": "Francesco Emergency Response System",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite apps/web",
+    "build": "vite build apps/web",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint apps packages",
+    "api": "wrangler dev",
+    "e2e": "node e2e.mjs",
+    "spec": "tsx apps/api/spec.ts",
+    "preview": "vite preview apps/web --port 4173",
+    "admin-test": "tsx admin.e2e.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/rajdhani": "^5.3.1",
+    "firebase": "^13.5.1",
+    "hono": "^5.0.5",
+    "jose": "^6.3.1",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.95.0",
+    "luxon": "^3.7.2",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "workbox-build": "7.3.0",
+    "serialize-javascript": "^7.1.3"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.6",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "jsqr": "^1.4.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
