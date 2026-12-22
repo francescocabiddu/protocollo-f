@@ -1,0 +1,60 @@
+name: Verifica e Pages
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - run: npm ci
+      - run: npm run typecheck && npm run lint && npm run spec && git diff --exit-code openapi.json
+      - run: npx --yes firebase-tools@16.0.1 emulators:exec --only firestore,auth --project demo-fers 'EMULATOR=1 AUTH_EMULATOR=1 npm test'
+      - run: |
+          npm run dev -- --port 5173 &
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://localhost:5173/protocollo-f/
+          CHROME=$(which google-chrome) npm run admin-test
+          node recovery.mjs /tmp/pf-fake.json
+      - run: npx wrangler deploy --dry-run
+      - run: npm run build
+      - run: |
+          npm run preview &
+          curl --retry 15 --retry-connrefused --retry-delay 1 -fsS http://localhost:4173/protocollo-f/
+          CHROME=$(which google-chrome) URL_TEST=http://localhost:4173/protocollo-f/ OFFLINE=1 npm run e2e
+      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        run: |
+          for var in VITE_API_BASE_URL VITE_FIREBASE_API_KEY VITE_FIREBASE_APP_ID VITE_FIREBASE_PROJECT_ID VITE_FIREBASE_AUTH_DOMAIN VITE_TURNSTILE_SITE_KEY; do test -n "${!var}" || exit 1; done
+          npm run build
+        env:
+          VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.VITE_TURNSTILE_SITE_KEY }}
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        with:
+          path: apps/web/dist
+  pages:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v4
